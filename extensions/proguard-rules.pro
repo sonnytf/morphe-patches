@@ -11,3 +11,7 @@
 -keep class !kotlin.**,!kotlinx.**,** {
     *;
 }
+
+# Stub classes provided at runtime by the target app (compileOnly stubs in fblite-feedfont / fblite-hideads).
+-dontwarn X.**
+-dontwarn com.moblica.**

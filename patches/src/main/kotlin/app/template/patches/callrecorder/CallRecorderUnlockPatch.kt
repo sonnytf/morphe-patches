@@ -16,68 +16,47 @@ val callRecorderSgsUnlockPatch = bytecodePatch(
 
     execute {
         // System A: Samsung IAP gates on Lk41; (h()Z and i()Z)
-        SgsIabHasPurchaseFingerprint
-            .match(classDefBy(SgsIabHasPurchaseFingerprint.definingClass!!))
-            .method
-            .apply {
-                if (implementation == null) return@apply
-                removeInstructions(0, instructions.count())
-                addInstructions(0, "const/4 v0, 0x1\nreturn v0")
-            }
+        SgsIabHasPurchaseFingerprint.method.apply {
+            if (implementation == null) return@apply
+            removeInstructions(0, instructions.count())
+            addInstructions(0, "const/4 v0, 0x1\nreturn v0")
+        }
 
-        SgsIabHasPurchaseTokenFingerprint
-            .match(classDefBy(SgsIabHasPurchaseTokenFingerprint.definingClass!!))
-            .method
-            .apply {
-                if (implementation == null) return@apply
-                removeInstructions(0, instructions.count())
-                addInstructions(0, "const/4 v0, 0x1\nreturn v0")
-            }
+        SgsIabHasPurchaseTokenFingerprint.method.apply {
+            if (implementation == null) return@apply
+            removeInstructions(0, instructions.count())
+            addInstructions(0, "const/4 v0, 0x1\nreturn v0")
+        }
 
         // System B: PremiumRewardState & limits
-        RewardIsActiveInstanceFingerprint
-            .match(classDefBy(RewardIsActiveInstanceFingerprint.definingClass!!))
-            .method
-            .apply {
-                if (implementation == null) return@apply
-                removeInstructions(0, instructions.count())
-                addInstructions(0, "const/4 v0, 0x1\nreturn v0")
-            }
+        RewardIsActiveInstanceFingerprint.method.apply {
+            if (implementation == null) return@apply
+            removeInstructions(0, instructions.count())
+            addInstructions(0, "const/4 v0, 0x1\nreturn v0")
+        }
 
-        RewardIsActiveStaticFingerprint
-            .match(classDefBy(RewardIsActiveStaticFingerprint.definingClass!!))
-            .method
-            .apply {
-                if (implementation == null) return@apply
-                removeInstructions(0, instructions.count())
-                addInstructions(0, "const/4 v0, 0x1\nreturn v0")
-            }
+        RewardIsActiveStaticFingerprint.method.apply {
+            if (implementation == null) return@apply
+            removeInstructions(0, instructions.count())
+            addInstructions(0, "const/4 v0, 0x1\nreturn v0")
+        }
 
-        IsMaxViewsLimitReachedFingerprint
-            .match(classDefBy(IsMaxViewsLimitReachedFingerprint.definingClass!!))
-            .method
-            .apply {
-                if (implementation == null) return@apply
-                removeInstructions(0, instructions.count())
-                addInstructions(0, "const/4 v0, 0x0\nreturn v0")
-            }
+        IsMaxViewsLimitReachedFingerprint.method.apply {
+            if (implementation == null) return@apply
+            removeInstructions(0, instructions.count())
+            addInstructions(0, "const/4 v0, 0x0\nreturn v0")
+        }
 
         // CallRecording.shouldDiscard(J)Z — HAS try/catch: prepend only
-        SgsShouldDiscardFingerprint
-            .match(classDefBy(SgsShouldDiscardFingerprint.definingClass!!))
-            .method
-            .apply {
-                if (implementation == null) return@apply
-                addInstructions(0, "const/4 v0, 0x0\nreturn v0")
-            }
+        SgsShouldDiscardFingerprint.method.apply {
+            if (implementation == null) return@apply
+            addInstructions(0, "const/4 v0, 0x0\nreturn v0")
+        }
 
         // shouldShowPromo(Context, Preferences)Pair — HAS try/catch: prepend only
-        ShouldShowPromoFingerprint
-            .match(classDefBy(ShouldShowPromoFingerprint.definingClass!!))
-            .method
-            .apply {
-                if (implementation == null) return@apply
-                addInstructions(0, "const/4 v0, 0x0\nreturn-object v0")
-            }
+        ShouldShowPromoFingerprint.method.apply {
+            if (implementation == null) return@apply
+            addInstructions(0, "const/4 v0, 0x0\nreturn-object v0")
+        }
     }
 }
