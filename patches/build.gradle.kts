@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.sonnytf.patches"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "Sonny's Patches"
+        description = "Facebook Lite and Cube ACR (Samsung) patches for Morphe"
+        source = "https://github.com/sonnytf/morphe-patches"
+        author = "sonnytf"
+        contact = "https://github.com/sonnytf"
+        website = "https://morphe.software/add-source?github=sonnytf/morphe-patches"
         license = "GPLv3"
     }
 }
